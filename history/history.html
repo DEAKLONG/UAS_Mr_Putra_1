@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyBarang - History</title>
+    <link rel="stylesheet" href="../components/layout/layout.css" />
+    <link rel="stylesheet" href="../components/sidebar/sidebar.css" />
+    <link rel="stylesheet" href="../components/topbar/topbar.css" />
+    <link rel="stylesheet" href="history.css" />
+  </head>
+  <body>
+    <div id="appLayout" class="layout">
+      <div id="sidebar-slot"></div>
+
+      <div class="main-wrapper">
+        <div id="topbar-slot"></div>
+
+        <main class="content-canvas">
+          <section class="history-bento">
+            <div class="bento-card filter-card">
+              <div class="filter-header">
+                <div>
+                  <h2>Log Riwayat Keluar Masuk Barang</h2>
+                  <p>
+                    Gabungan data dari sheet Input &amp; Output, diurutkan
+                    otomatis dari Date &amp; Time paling terbaru.
+                  </p>
+                </div>
+                <div id="historyCount" class="history-count">0 transaksi</div>
+              </div>
+
+              <div class="filter-grid">
+                <div class="filter-group">
+                  <label for="filterKategori">Filter Kategori</label>
+                  <select id="filterKategori">
+                    <option value="ALL">Semua Kategori</option>
+                    <option value="Input">Input (Masuk)</option>
+                    <option value="Output">Output (Keluar)</option>
+                  </select>
+                </div>
+
+                <div class="filter-group">
+                  <label for="filterDari">Dari Tanggal</label>
+                  <input type="date" id="filterDari" />
+                </div>
+
+                <div class="filter-group">
+                  <label for="filterSampai">Sampai Tanggal</label>
+                  <input type="date" id="filterSampai" />
+                </div>
+
+                <div class="filter-actions">
+                  <button type="button" id="btnResetFilter" class="btn-reset">
+                    Reset Filter
+                  </button>
+                </div>
+              </div>
+
+              <div id="historyAlert" class="status-alert" hidden></div>
+            </div>
+
+            <div class="bento-card table-card">
+              <div class="table-header-note">
+                <span
+                  >Urutan default: <strong>Terbaru di paling atas</strong></span
+                >
+              </div>
+              <div class="table-wrap">
+                <table class="history-table">
+                  <thead>
+                    <tr>
+                      <th>Date &amp; Time</th>
+                      <th>ID Barang</th>
+                      <th>Foto</th>
+                      <th>Nama Barang</th>
+                      <th>Kategori</th>
+                      <th>Jumlah</th>
+                      <th>Harga Satuan</th>
+                      <th>Total Nilai</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="historyTableBody">
+                    <tr>
+                      <td colspan="9" class="empty-state">
+                        Memuat riwayat transaksi...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal Edit Riwayat -->
+    <div id="editHistoryModal" class="modal-backdrop" hidden>
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="editModalTitle"
+      >
+        <div class="modal-header">
+          <div>
+            <h3 id="editModalTitle">Edit Riwayat Transaksi</h3>
+            <p id="editModalSubtitle" class="modal-subtitle">-</p>
+          </div>
+          <button
+            type="button"
+            id="btnCloseModal"
+            class="btn-icon"
+            aria-label="Tutup"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="formEditHistory" class="modal-form">
+          <div class="filter-group">
+            <label for="editNamaBarang">Nama Barang</label>
+            <input type="text" id="editNamaBarang" required />
+          </div>
+
+          <div class="filter-group">
+            <label for="editHargaBarang">Harga Satuan (Rp)</label>
+            <input type="number" id="editHargaBarang" min="0" required />
+          </div>
+
+          <div class="filter-group">
+            <label for="editJumlahBarang">Jumlah (Unit)</label>
+            <input type="number" id="editJumlahBarang" min="1" required />
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="btnCancelEdit" class="btn-reset">
+              Batal
+            </button>
+            <button type="submit" id="btnSaveEdit" class="btn-primary">
+              Simpan Perubahan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Preview Foto -->
+    <div id="photoPreviewModal" class="modal-backdrop" hidden>
+      <div
+        class="modal-card photo-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="photoModalTitle"
+      >
+        <div class="modal-header">
+          <div>
+            <h3 id="photoModalTitle">Foto Barang</h3>
+            <p id="photoModalSubtitle" class="modal-subtitle">-</p>
+          </div>
+          <button
+            type="button"
+            id="btnClosePhotoModal"
+            class="btn-icon"
+            aria-label="Tutup"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="photo-modal-body">
+          <img id="photoModalImg" src="" alt="Foto Barang" />
+        </div>
+
+        <div class="modal-actions">
+          <a
+            id="btnOpenDriveLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-drive-link"
+          >
+            Buka di Google Drive
+          </a>
+          <button type="button" id="btnDismissPhotoModal" class="btn-primary">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../components/layout/config.js"></script>
+    <script src="../components/sidebar/sidebar.js"></script>
+    <script src="../components/topbar/topbar.js"></script>
+    <script src="../components/layout/layout.js"></script>
+    <script src="history.js?v=2"></script>
+  </body>
+</html>

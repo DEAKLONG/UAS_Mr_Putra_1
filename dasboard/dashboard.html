@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyBarang - Dashboard</title>
+    <!-- CSS Komponen Terpisah -->
+    <link rel="stylesheet" href="../components/layout/layout.css" />
+    <link rel="stylesheet" href="../components/sidebar/sidebar.css" />
+    <link rel="stylesheet" href="../components/topbar/topbar.css" />
+    <!-- CSS Khusus Halaman Dashboard -->
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <!-- Splash Screen Transisi Setelah Login -->
+    <div id="introSplash" class="intro-splash" aria-hidden="true">
+      <div class="splash-brand">
+        <div class="splash-icon">
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <rect x="4" y="7" width="24" height="20" rx="5" />
+            <path d="M11 7V5a5 5 0 0 1 10 0v2" />
+            <path d="M11 16h10M11 21h6" />
+          </svg>
+        </div>
+        <span class="splash-title">MyBarang</span>
+      </div>
+    </div>
+
+    <!-- Kerangka Utama Lepas-Pasang -->
+    <div id="appLayout" class="layout">
+      <div id="sidebar-slot"></div>
+
+      <div class="main-wrapper">
+        <div id="topbar-slot"></div>
+
+        <!-- Konten Dashboard Read-Only -->
+        <main class="content-canvas">
+          <section class="dashboard-stack">
+            <div class="summary-grid">
+              <div class="bento-card stat-card">
+                <span class="stat-label">Total Transaksi</span>
+                <strong id="statTotalTrx" class="stat-value">0</strong>
+                <span id="statBreakdown" class="stat-sub"
+                  >0 Input • 0 Output</span
+                >
+              </div>
+
+              <div class="bento-card stat-card">
+                <span class="stat-label">Total Nilai Input</span>
+                <strong id="statTotalInput" class="stat-value text-input"
+                  >Rp 0</strong
+                >
+                <span id="statUnitInput" class="stat-sub">0 unit masuk</span>
+              </div>
+
+              <div class="bento-card stat-card">
+                <span class="stat-label">Total Nilai Output</span>
+                <strong id="statTotalOutput" class="stat-value text-output"
+                  >Rp 0</strong
+                >
+                <span id="statUnitOutput" class="stat-sub">0 unit keluar</span>
+              </div>
+
+              <div class="bento-card stat-card">
+                <span class="stat-label">Selisih Nilai (Input - Output)</span>
+                <strong id="statNetValue" class="stat-value">Rp 0</strong>
+                <span class="stat-sub">Mode baca saja (read-only)</span>
+              </div>
+            </div>
+
+            <div class="bento-card table-card">
+              <div class="table-top-bar">
+                <div>
+                  <h2>Seluruh Data Inventaris</h2>
+                  <p>
+                    Menampilkan seluruh riwayat data dari sheet Input &amp;
+                    Output (hanya tampilan baca).
+                  </p>
+                </div>
+
+                <div class="search-wrap">
+                  <input
+                    type="search"
+                    id="searchDashboard"
+                    class="search-input"
+                    placeholder="Cari ID atau nama barang..."
+                    aria-label="Cari ID atau nama barang"
+                  />
+                </div>
+              </div>
+
+              <div id="dashboardAlert" class="status-alert" hidden></div>
+
+              <div class="table-wrap">
+                <table class="dash-table">
+                  <thead>
+                    <tr>
+                      <th>Date &amp; Time</th>
+                      <th>ID Barang</th>
+                      <th>Foto</th>
+                      <th>Nama Barang</th>
+                      <th>Kategori</th>
+                      <th>Jumlah</th>
+                      <th>Harga Satuan</th>
+                      <th>Total Nilai</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboardTableBody">
+                    <tr>
+                      <td colspan="8" class="empty-state">
+                        Memuat seluruh data...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal Preview Foto -->
+    <div id="dashPhotoModal" class="modal-backdrop" hidden>
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dashPhotoTitle"
+      >
+        <div class="modal-header">
+          <div>
+            <h3 id="dashPhotoTitle">Foto Barang</h3>
+            <p id="dashPhotoSubtitle" class="modal-subtitle">-</p>
+          </div>
+          <button
+            type="button"
+            id="btnCloseDashPhoto"
+            class="btn-icon"
+            aria-label="Tutup"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="photo-box">
+          <img id="dashPhotoImg" src="" alt="Foto Barang" />
+        </div>
+
+        <div class="modal-actions">
+          <a
+            id="btnDashDriveLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            Buka di Google Drive
+          </a>
+          <button
+            type="button"
+            id="btnCloseDashPhotoFooter"
+            class="btn-primary"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS Komponen Terpisah -->
+    <script src="../components/layout/config.js"></script>
+    <script src="../components/sidebar/sidebar.js"></script>
+    <script src="../components/topbar/topbar.js"></script>
+    <script src="../components/layout/layout.js"></script>
+
+    <script src="dashboard.js?v=3"></script>
+  </body>
+</html>

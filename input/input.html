@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyBarang - Input Barang</title>
+    <link rel="stylesheet" href="../components/layout/layout.css" />
+    <link rel="stylesheet" href="../components/sidebar/sidebar.css" />
+    <link rel="stylesheet" href="../components/topbar/topbar.css" />
+    <link rel="stylesheet" href="input.css" />
+  </head>
+  <body>
+    <div id="appLayout" class="layout">
+      <div id="sidebar-slot"></div>
+
+      <div class="main-wrapper">
+        <div id="topbar-slot"></div>
+
+        <main class="content-canvas">
+          <div class="bento-input-grid">
+            <!-- Kartu Kiri: Form Input Utama -->
+            <section class="bento-card form-section">
+              <div class="card-header">
+                <div>
+                  <h2>Form Input Barang</h2>
+                  <p>
+                    Catat penambahan stok barang baru ke database inventaris.
+                  </p>
+                </div>
+                <span class="badge-kategori">• Input</span>
+              </div>
+
+              <form id="formInputBarang" class="input-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="idBarang">
+                      ID Barang <span class="label-auto">(Otomatis)</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="idBarang"
+                      value="Otomatis (BRG-xxx)"
+                      disabled
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="tanggalMasuk">Tanggal Masuk</label>
+                    <input type="date" id="tanggalMasuk" required />
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="namaBarang">Nama Barang</label>
+                    <input
+                      type="text"
+                      id="namaBarang"
+                      placeholder="Masukkan nama lengkap barang"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="hargaBarang">Harga Satuan (Rp)</label>
+                    <input
+                      type="number"
+                      id="hargaBarang"
+                      min="0"
+                      placeholder="Contoh: 15000"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="jumlahBarang">Jumlah Masuk</label>
+                    <input
+                      type="number"
+                      id="jumlahBarang"
+                      min="1"
+                      placeholder="0"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="gambarBarang">
+                      Foto Barang
+                      <span class="label-auto">(Opsional, Maks 2 MB)</span>
+                    </label>
+                    <input
+                      type="file"
+                      id="gambarBarang"
+                      accept="image/png, image/jpeg, image/webp, image/gif"
+                    />
+                  </div>
+                </div>
+
+                <div id="statusAlert" class="status-alert" hidden></div>
+
+                <div class="form-actions">
+                  <button type="reset" id="btnReset" class="btn-reset">
+                    Reset Form
+                  </button>
+                  <button type="submit" id="btnSimpan" class="btn-submit">
+                    Simpan ke Data Input
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- Kartu Kanan: Live Preview & Ringkasan Nilai -->
+            <aside class="bento-sidebar">
+              <div class="bento-card preview-card">
+                <div class="preview-header">
+                  <span class="preview-label">PRATINJAU DATA</span>
+                  <span class="badge-kategori">Otomatis: Input</span>
+                </div>
+
+                <div id="prevImageWrap" style="margin-bottom: 12px" hidden>
+                  <img
+                    id="prevGambar"
+                    alt="Pratinjau Gambar Barang"
+                    style="
+                      width: 100%;
+                      max-height: 160px;
+                      object-fit: cover;
+                      border-radius: 10px;
+                      border: 1px solid #e5e7eb;
+                    "
+                  />
+                </div>
+
+                <div class="preview-item">
+                  <span class="item-caption">ID & Nama Barang</span>
+                  <strong id="prevId" class="item-code">Memuat...</strong>
+                  <p id="prevNama" class="item-name">Belum diisi</p>
+                </div>
+
+                <div class="preview-divider"></div>
+
+                <div class="preview-stats">
+                  <div class="stat-row">
+                    <span>Tanggal Masuk</span>
+                    <strong id="prevTanggal">-</strong>
+                  </div>
+                  <div class="stat-row">
+                    <span>Harga Satuan</span>
+                    <strong id="prevHarga">Rp 0</strong>
+                  </div>
+                  <div class="stat-row">
+                    <span>Jumlah Barang</span>
+                    <strong id="prevJumlah" class="text-emerald"
+                      >+0 unit</strong
+                    >
+                  </div>
+                </div>
+
+                <div class="preview-total-box">
+                  <span>Total Estimasi Nilai</span>
+                  <strong id="prevTotal">Rp 0</strong>
+                </div>
+              </div>
+
+              <div class="bento-card info-card">
+                <h3>Catatan Pengisian</h3>
+                <ul>
+                  <li>
+                    <strong>ID Barang</strong> terisi otomatis berurutan
+                    (<code>BRG-001</code>, <code>BRG-002</code>, dst.).
+                  </li>
+                  <li>
+                    Kategori otomatis tercatat sebagai
+                    <strong>Input</strong> pada sheet <code>Input</code>.
+                  </li>
+                  <li>
+                    Foto barang tersimpan otomatis ke
+                    <strong>Google Drive</strong>.
+                  </li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="../components/layout/config.js"></script>
+    <script src="../components/sidebar/sidebar.js"></script>
+    <script src="../components/topbar/topbar.js"></script>
+    <script src="../components/layout/layout.js"></script>
+    <script src="input.js"></script>
+  </body>
+</html>

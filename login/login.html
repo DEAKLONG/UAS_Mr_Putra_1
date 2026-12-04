@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TokoKu - Log In</title>
+    <link rel="stylesheet" href="login.css" />
+  </head>
+
+  <body>
+    <div id="loginIntroSplash" class="intro-splash" aria-hidden="true">
+      <div class="splash-brand">
+        <div class="splash-icon">
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <rect x="4" y="7" width="24" height="20" rx="5" />
+            <path d="M11 7V5a5 5 0 0 1 10 0v2" />
+            <path d="M11 16h10M11 21h6" />
+          </svg>
+        </div>
+        <span class="splash-title">MyBarang</span>
+      </div>
+    </div>
+
+    <video class="bg-page" autoplay muted loop playsinline aria-hidden="true">
+      <source src="../Video/Latar Totol Totol.mp4" type="video/mp4" />
+    </video>
+    <main class="card">
+      <section class="hero">
+        <video
+          class="bg-hero"
+          autoplay
+          muted
+          loop
+          playsinline
+          aria-hidden="true"
+        >
+          <source src="../Video/Latar Garuis Keren.mp4" type="video/mp4" />
+        </video>
+        <div class="brand">
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <rect x="5" y="10" width="22" height="19" rx="4" />
+            <path d="M11 12V8a5 5 0 0 1 10 0v4" />
+          </svg>
+          LOGIN
+        </div>
+        <h1>Selamat Datang,</h1>
+        <p>Silahkan Login Terlebih Dahulu</p>
+      </section>
+
+      <section class="login">
+        <h2>Selamat Datang di Login Page</h2>
+        <form id="formLogin">
+          <label for="nama">Nama user</label>
+          <input
+            id="nama"
+            type="text"
+            placeholder="Masukkan nama user"
+            autocomplete="username"
+            required
+          />
+          <label for="gmail">Gmail user</label>
+          <input
+            id="gmail"
+            type="email"
+            placeholder="contoh@gmail.com"
+            autocomplete="email"
+            required
+          />
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+          <a href="#" class="forgot">Forgot password?</a>
+          <button type="submit">Sign in <span>↗</span></button>
+        </form>
+        <p class="signup">Belum Punya Akun? <a href="#">Buat Akun Disini</a></p>
+      </section>
+    </main>
+    <script src="../components/layout/config.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>
